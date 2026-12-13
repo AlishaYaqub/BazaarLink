@@ -24,22 +24,22 @@ const Sellers = () => {
   }
 
   return (
-    <React.Fragment>
-      <div className="pt-6 pb-10 flex justify-end">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Registered Sellers &amp; Stores</h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Individual Pakistani C2C seller accounts and isolated store tenants
+          </p>
+        </div>
         <button
           onClick={() => setOpenModal(true)}
-          className="bg-custom-blue hover:bg-blue-800 text-white font-semibold py-2 px-4 flex items-center gap-2 rounded-md shadow-md transition-colors hover:text-slate-300 duration-300"
+          className="bg-[#0F766E] hover:bg-[#0d655e] text-white font-semibold py-2 px-4 flex items-center gap-2 rounded-lg shadow-xs text-sm cursor-pointer"
         >
-          <MdPersonAdd className="text-xl" />
-          Add Seller
+          <MdPersonAdd className="text-lg" />
+          Add Seller &amp; Store
         </button>
       </div>
-
-      {!emptySellers && (
-        <h1 className="text-slate-800 text-3xl text-center font-bold pb-6 uppercase">
-          All Sellers
-        </h1>
-      )}
 
       {isLoading ? (
         <Loader />
@@ -59,10 +59,10 @@ const Sellers = () => {
         </>
       )}
 
-      <Modal open={openModal} setOpen={setOpenModal} title="Add New Seller">
+      <Modal open={openModal} setOpen={setOpenModal} title="Add New Seller &amp; Store">
         <AddSellerForm setOpen={setOpenModal} />
       </Modal>
-    </React.Fragment>
+    </div>
   );
 };
 

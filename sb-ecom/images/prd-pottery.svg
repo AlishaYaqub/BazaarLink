@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient></defs>
+  <rect width="480" height="340" fill="url(#bg)"/>
+  <rect x="18" y="18" width="444" height="304" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="18" y="18" width="444" height="42" rx="16" fill="#0F2942"/>
+  <rect x="18" y="42" width="444" height="18" fill="#0F2942"/>
+  <text x="36" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">BAZAARLINK PAKISTAN - HANDCRAFTED CERAMICS</text>
+  <ellipse cx="240" cy="115" rx="32" ry="10" fill="#E2E8F0" stroke="#0F766E" stroke-width="3"/><path d="M208 115 C190 165 180 215 215 245 L265 245 C300 215 290 165 272 115 Z" fill="#0F766E"/><path d="M200 175 Q240 195 280 175" fill="none" stroke="#99F6E4" stroke-width="4"/><path d="M205 205 Q240 222 275 205" fill="none" stroke="#CCFBF1" stroke-width="3"/>
+  <text x="240" y="295" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Multani Blue Pottery</text>
+</svg>

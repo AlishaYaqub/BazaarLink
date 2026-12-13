@@ -1,20 +1,39 @@
 package com.ecommerce.project.security.response;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.util.List;
 
+@Getter
+@Setter
+@NoArgsConstructor
 public class UserInfoResponse {
     private Long id;
+    private String publicId;
     private String jwtToken;
     private String username;
+    private String fullName;
     private String email;
+    private String phone;
     private List<String> roles;
+    private String storeId;
+    private String storeName;
 
-    public UserInfoResponse(Long id, String username, List<String> roles, String email, String jwtToken) {
+    public UserInfoResponse(Long id, String publicId, String username, String fullName,
+                            List<String> roles, String email, String phone,
+                            String jwtToken, String storeId, String storeName) {
         this.id = id;
+        this.publicId = publicId;
         this.username = username;
+        this.fullName = fullName;
         this.roles = roles;
         this.email = email;
+        this.phone = phone;
         this.jwtToken = jwtToken;
+        this.storeId = storeId;
+        this.storeName = storeName;
     }
 
     public UserInfoResponse(Long id, String username, List<String> roles) {
@@ -22,46 +41,4 @@ public class UserInfoResponse {
         this.username = username;
         this.roles = roles;
     }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getJwtToken() {
-        return jwtToken;
-    }
-
-    public void setJwtToken(String jwtToken) {
-        this.jwtToken = jwtToken;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public List<String> getRoles() {
-        return roles;
-    }
-
-    public void setRoles(List<String> roles) {
-        this.roles = roles;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
 }
-
-

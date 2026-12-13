@@ -1,94 +1,102 @@
-import { DataGrid } from '@mui/x-data-grid'
-import { adminOrderTableColumn } from '../../helper/tableColumn';
-import { useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import Modal from '../../shared/Modal';
-import UpdateOrderForm from './UpdateOrderForm';
+import { DataGrid } from "@mui/x-data-grid";
+import { useState } from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { adminOrderTableColumn, sellerOrderTableColumn } from "../../helper/tableColumn";
+import Modal from "../../shared/Modal";
+import UpdateOrderForm from "./UpdateOrderForm";
 
-const OrderTable = ({ adminOrder, pagination}) => {
+const OrderTable = ({ adminOrder, pagination, isAdmin = false }) => {
   const [updateOpenModal, setUpdateOpenModal] = useState(false);
-  const [selectedItem, setSelectedItem] = useState("");
+  const [selectedOrderId, setSelectedOrderId] = useState(null);
   const [loader, setLoader] = useState(false);
+
   const navigate = useNavigate();
-  const [currentPage, setCurrentPage] = useState(
-    pagination?.pageNumber + 1 || 1
-  );
-
   const [searchParams] = useSearchParams();
-  const params = new URLSearchParams(searchParams);
   const pathname = useLocation().pathname;
+  const currentPage = (pagination?.pageNumber ?? 0) + 1;
 
-const tableRecords = adminOrder?.map((item) => {
-  return {
-    id: item.orderId,
-    email: item.email,
-    totalAmount: item.totalAmount,
-    status: item.orderStatus,
-    date: item.orderDate,
-  }
-});
+  const tableRecords = (adminOrder || []).map((item) => {
+    const items = item.items || [];
+    const itemsSummary =
+      items.length > 0
+        ? `${items.length} item(s): ${items.map((it) => it.fulfilmentStatus).join(", ")}`
+        : "0 items";
 
-const handlePaginationChange = (paginationModel) => {
-  const page = paginationModel.page + 1;
-  setCurrentPage(page);
-  params.set("page", page.toString());
-  navigate(`${pathname}?${params}`)
-}
+    return {
+      id: item.orderId,
+      customerEmail: item.customer?.email || item.customer?.customerId || "-",
+      totalAmount: item.totalAmount,
+      sellerSubtotal: item.sellerSubtotal,
+      paymentInfo: item.payment ? `${item.payment.method} · ${item.payment.status}` : "-",
+      shippingDestination: item.shippingAddress
+        ? `${item.shippingAddress.recipientName || ""} · ${item.shippingAddress.city || ""}`
+        : "-",
+      status: item.status,
+      itemsSummary,
+      date: item.createdAt,
+      raw: item,
+    };
+  });
 
-const handleEdit = (order) => {
-  setSelectedItem(order);
-  setUpdateOpenModal(true);
-}
+  const handlePaginationChange = (paginationModel) => {
+    const page = paginationModel.page + 1;
+    const params = new URLSearchParams(searchParams);
+    params.set("page", page.toString());
+    navigate(`${pathname}?${params.toString()}`);
+  };
+
+  const handleEdit = (row) => {
+    setSelectedOrderId(row.id);
+    setUpdateOpenModal(true);
+  };
+
+  const liveSelectedOrder =
+    (adminOrder || []).find((o) => o.orderId === selectedOrderId) || null;
 
   return (
-    <div>
-      <h1 className='text-slate-800 text-3xl text-center font-bold pb-6 uppercase'>
-        All Orders
-      </h1>
-
-      <div>
-         <DataGrid
-         className='w-full'
-            rows={tableRecords}
-            columns={adminOrderTableColumn(handleEdit)}
-            paginationMode='server'
-            rowCount={pagination?.totalElements || 0}
-            initialState={{
-              pagination: {
-                paginationModel: {
-                  pageSize: pagination?.pageSize || 10,
-                  page: currentPage - 1,
-                },
-              },
-            }}
-            onPaginationModelChange={handlePaginationChange}
-            disableRowSelectionOnClick
-            disableColumnResize
-            pageSizeOptions={[pagination?.pageSize || 10]}
-            pagination
-            paginationOptions={{
-              showFirstButton: true,
-              showLastButton: true,
-              hideNextButton: currentPage === pagination?.totalPages,
-            }}
-          />
+    <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+      <div className="w-full overflow-x-auto">
+        <DataGrid
+          className="w-full"
+          rows={tableRecords}
+          columns={
+            isAdmin
+              ? adminOrderTableColumn(handleEdit)
+              : sellerOrderTableColumn(handleEdit)
+          }
+          paginationMode="server"
+          rowCount={pagination?.totalElements || 0}
+          paginationModel={{
+            pageSize: pagination?.pageSize || 20,
+            page: Math.max(0, currentPage - 1),
+          }}
+          onPaginationModelChange={handlePaginationChange}
+          disableRowSelectionOnClick
+          disableColumnResize
+          autoHeight
+          pageSizeOptions={[pagination?.pageSize || 20]}
+        />
       </div>
 
       <Modal
         open={updateOpenModal}
         setOpen={setUpdateOpenModal}
-        title='Update Order Status'>
+        title={isAdmin ? `Manage Order ${selectedOrderId || ""}` : `Fulfil Order ${selectedOrderId || ""}`}
+      >
+        {liveSelectedOrder ? (
           <UpdateOrderForm
             setOpen={setUpdateOpenModal}
-            open={updateOpenModal}
+            order={liveSelectedOrder}
             loader={loader}
             setLoader={setLoader}
-            selectedId={selectedItem.id}
-            selectedItem={selectedItem}
-            />
+            isAdmin={isAdmin}
+          />
+        ) : (
+          <p className="py-8 text-sm text-slate-500">Order record not found on current page.</p>
+        )}
       </Modal>
     </div>
-  )
-}
+  );
+};
 
-export default OrderTable
+export default OrderTable;

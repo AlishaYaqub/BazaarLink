@@ -1,0 +1,41 @@
+databases:
+  - name: bazaarlink-db
+    databaseName: bazaarlink
+    user: bazaarlink_app
+    plan: free
+
+services:
+  - type: web
+    name: bazaarlink-api
+    runtime: docker
+    rootDir: sb-ecom
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: bazaarlink-db
+          property: connectionString
+      - key: SPRING_APP_JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_GATEWAY_WEBHOOK_SECRET
+        generateValue: true
+      - key: PAYMENT_GATEWAY_MODE
+        value: SANDBOX
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SPRING_JPA_HIBERNATE_DDL_AUTO
+        value: update
+      - key: APP_SEED_ENABLED
+        value: "true"
+      - key: APP_RATE_LIMIT_ENABLED
+        value: "true"
+      - key: APP_EXPIRY_SCHEDULER_ENABLED
+        value: "true"
+      - key: FRONTEND_URL
+        value: https://YOUR-VERCEL-APP.vercel.app
+      - key: ALLOWED_ORIGINS
+        value: https://YOUR-VERCEL-APP.vercel.app
+      - key: IMAGE_BASE_URL
+        value: https://YOUR-RENDER-SERVICE.onrender.com/images

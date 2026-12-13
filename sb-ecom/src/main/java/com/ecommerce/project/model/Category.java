@@ -4,13 +4,20 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
+import java.util.ArrayList;
 import java.util.List;
 
-@Entity(name = "categories")
-@Data
+@Entity
+@Table(name = "categories", uniqueConstraints = {
+        @UniqueConstraint(columnNames = "category_name")
+})
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Category {
@@ -19,9 +26,17 @@ public class Category {
     private Long categoryId;
 
     @NotBlank
-    @Size(min = 5, message = "Category name must contain atleast 5 characters")
+    @Size(min = 2, max = 80, message = "Category name must contain at least 2 characters")
+    @Column(name = "category_name", nullable = false, unique = true)
     private String categoryName;
 
-    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
-    private List<Product> products;
+    @Size(max = 255)
+    private String description;
+
+    @Size(max = 80)
+    private String slug;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "category")
+    private List<Product> products = new ArrayList<>();
 }

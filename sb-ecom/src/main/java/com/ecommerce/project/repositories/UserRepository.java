@@ -16,6 +16,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByUserName(String username);
 
+    Optional<User> findByPublicId(String publicId);
+
     Boolean existsByUserName(String username);
 
     Boolean existsByEmail(String email);
@@ -25,5 +27,4 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     @Query("SELECT COUNT(DISTINCT u) FROM User u JOIN u.roles r WHERE r.roleName = :role")
     long countDistinctByRoleName(@Param("role") AppRole role);
-
 }

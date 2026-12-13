@@ -1,83 +1,93 @@
-import React from 'react'
-import { FaBuilding, FaCheckCircle, FaEdit, FaStreetView, FaTrash } from 'react-icons/fa';
-import { MdLocationCity, MdPinDrop, MdPublic } from "react-icons/md";
-import { useDispatch, useSelector } from 'react-redux'
-import { selectUserCheckoutAddress } from '../../store/actions';
+import React from "react";
+import { FaCheckCircle, FaEdit, FaPhone, FaTrash, FaUser } from "react-icons/fa";
+import { MdLocationOn } from "react-icons/md";
+import { useDispatch, useSelector } from "react-redux";
+import { selectUserCheckoutAddress } from "../../store/actions";
 
 const AddressList = ({ addresses, setSelectedAddress, setOpenAddressModal, setOpenDeleteModal }) => {
-    const dispatch = useDispatch();
-    const { selectedUserCheckoutAddress } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
+  const { selectedUserCheckoutAddress } = useSelector((state) => state.auth);
 
-    const onEditButtonHandler = (addresses) => {
-        setSelectedAddress(addresses);
-        setOpenAddressModal(true);
-    };
+  const onEditButtonHandler = (e, addr) => {
+    e.stopPropagation();
+    setSelectedAddress(addr);
+    setOpenAddressModal(true);
+  };
 
-    const onDeleteButtonHandler = (addresses) => {
-        setSelectedAddress(addresses);
-        setOpenDeleteModal(true);
-    };
+  const onDeleteButtonHandler = (e, addr) => {
+    e.stopPropagation();
+    setSelectedAddress(addr);
+    setOpenDeleteModal(true);
+  };
 
-    const handleAddressSelection = (addresses) => {
-        dispatch(selectUserCheckoutAddress(addresses));
-    };
+  const handleAddressSelection = (addr) => {
+    dispatch(selectUserCheckoutAddress(addr));
+  };
 
   return (
-    <div className='space-y-4'>
-        {addresses.map((address) => (
-            <div
-                key={address.addressId}
-                onClick={() => handleAddressSelection(address)}
-                className={`p-4 border rounded-md cursor-pointer relative ${
-                    selectedUserCheckoutAddress?.addressId === address.addressId
-                    ? "bg-green-100"
-                    : "bg-white"
-                }`}>
-                <div className="flex items-start">
-                    <div className="space-y-1">
-                        <div className="flex items-center ">
-                            <FaBuilding size={14} className='mr-2 text-gray-600' />
-                            <p className='font-semibold'>{address.buildingName}</p>
-                            {selectedUserCheckoutAddress?.addressId === address.addressId && (
-                                <FaCheckCircle className='text-green-500 ml-2' />
-                            )}
-                        </div>
+    <div className="space-y-3">
+      {(addresses || []).map((address) => {
+        const isSelected = selectedUserCheckoutAddress?.addressId === address.addressId;
+        return (
+          <div
+            key={address.addressId}
+            onClick={() => handleAddressSelection(address)}
+            className={`p-4 border rounded-xl cursor-pointer relative transition ${
+              isSelected
+                ? "bg-teal-50/70 border-[#0F766E] shadow-xs"
+                : "bg-white border-slate-200 hover:border-slate-300"
+            }`}
+          >
+            <div className="space-y-1 pr-14 text-sm">
+              <div className="flex items-center gap-2 font-bold text-slate-900">
+                <FaUser size={13} className="text-[#0F766E]" />
+                <span>{address.recipientName}</span>
+                {address.publicId && (
+                  <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
+                    {address.publicId}
+                  </span>
+                )}
+                {isSelected && <FaCheckCircle className="text-[#0F766E]" />}
+              </div>
 
-                        <div className="flex items-center ">
-                            <FaStreetView size={17} className='mr-2 text-gray-600' />
-                            <p>{address.street}</p>
-                        </div>
+              <div className="flex items-center gap-2 text-slate-600 text-xs">
+                <FaPhone size={12} className="text-slate-400" />
+                <span>{address.phone}</span>
+              </div>
 
-                        <div className="flex items-center ">
-                            <MdLocationCity size={17} className='mr-2 text-gray-600' />
-                            <p>{address.city}, {address.state}</p>
-                        </div>
-
-                        <div className="flex items-center ">
-                            <MdPinDrop size={17} className='mr-2 text-gray-600' />
-                            <p>{address.pincode}</p>
-                        </div>
-
-                        <div className="flex items-center ">
-                            <MdPublic size={17} className='mr-2 text-gray-600' />
-                            <p>{address.country}</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div className="flex gap-3 absolute top-4 right-2">
-                    <button onClick={() => onEditButtonHandler(address)}>
-                        <FaEdit size={18} className="text-teal-700" />
-                    </button>
-                    <button onClick={() => onDeleteButtonHandler(address)}>
-                        <FaTrash size={17} className="text-rose-600" />
-                    </button>
-                </div>
+              <div className="flex items-start gap-2 text-slate-700 text-xs pt-0.5">
+                <MdLocationOn size={15} className="text-slate-400 shrink-0 mt-0.5" />
+                <span>
+                  {address.street}
+                  {address.buildingName ? `, ${address.buildingName}` : ""}, {address.city},{" "}
+                  {address.state} {address.postalCode}, {address.country}
+                </span>
+              </div>
             </div>
-        ))}
-    </div>
-  )
-}
 
-export default AddressList
+            <div className="flex gap-3 absolute top-4 right-4">
+              <button
+                type="button"
+                onClick={(e) => onEditButtonHandler(e, address)}
+                className="text-slate-500 hover:text-[#0F766E] cursor-pointer"
+                aria-label="Edit address"
+              >
+                <FaEdit size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => onDeleteButtonHandler(e, address)}
+                className="text-slate-500 hover:text-rose-600 cursor-pointer"
+                aria-label="Delete address"
+              >
+                <FaTrash size={15} />
+              </button>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+export default AddressList;

@@ -1,64 +1,6 @@
-// import React, { useState } from "react";
-// import { Outlet } from "react-router-dom";
-// import { Dialog, DialogBackdrop, DialogPanel, TransitionChild } from "@headlessui/react";
-// import { RxCross1 } from "react-icons/rx";
-// import { FaBars } from "react-icons/fa";
-// import Sidebar from "../shared/Sidebar";
-//
-// const SellerLayout = () => {
-//   const [sidebarOpen, setSidebarOpen] = useState(false);
-//
-//   return (
-//     <div>
-//       <Dialog open={sidebarOpen} onClose={() => setSidebarOpen(false)} className="relative z-50 xl:hidden">
-//         <DialogBackdrop
-//           transition
-//           className="fixed inset-0 bg-gray-900/80 transition-opacity duration-300 ease-linear data-closed:opacity-0"
-//         />
-//
-//         <div className="fixed inset-0 flex">
-//           <DialogPanel
-//             transition
-//             className="relative mr-16 flex w-full max-w-xs flex-1 transform transition duration-300 ease-in-out data-closed:-translate-x-full"
-//           >
-//             <TransitionChild>
-//               <div className="absolute left-full top-0 flex w-16 justify-center pt-5 duration-300 ease-in-out data-closed:opacity-0">
-//                 <button type="button" onClick={() => setSidebarOpen(false)} className="-m-2.5 p-2.5">
-//                   <span className="sr-only">Close Sidebar</span>
-//                   <RxCross1 className="text-white text-2xl" />
-//                 </button>
-//               </div>
-//             </TransitionChild>
-//             <Sidebar />
-//           </DialogPanel>
-//         </div>
-//       </Dialog>
-//
-//       <div className="hidden xl:fixed xl:inset-y-0 xl:z-50 xl:flex xl:w-72 xl:flex-col">
-//         <Sidebar />
-//       </div>
-//
-//       <div className="xl:pl-72">
-//         <button type="button" onClick={() => setSidebarOpen(true)} className="-m-2.5 text-gray-700 xl:hidden p-4">
-//           <span className="sr-only">Open Sidebar</span>
-//           <FaBars className="text-slate-800 text-2xl" />
-//         </button>
-//
-//         <main>
-//           <div className="p-4 sm:p-6 xl:p-8">
-//             <Outlet />
-//           </div>
-//         </main>
-//       </div>
-//     </div>
-//   );
-// };
-//
-// export default SellerLayout;
-//
 import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { Dialog, DialogBackdrop, DialogPanel, TransitionChild } from "@headlessui/react";
+import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { RxCross1 } from "react-icons/rx";
 import { FaBars } from "react-icons/fa";
 import Sidebar from "../shared/Sidebar";
@@ -67,53 +9,40 @@ const SellerLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-      <div className="min-h-screen bg-gray-100">
-
-        {/* Mobile Sidebar */}
-        <Dialog open={sidebarOpen} onClose={() => setSidebarOpen(false)} className="relative z-50 xl:hidden">
-          <DialogBackdrop className="fixed inset-0 bg-black/70 backdrop-blur-sm" />
-
-          <div className="fixed inset-0 flex">
-            <DialogPanel className="relative flex w-full max-w-xs flex-1 bg-black">
-
-              {/* Close Button */}
-              <TransitionChild>
-                <div className="absolute left-full top-0 flex w-16 justify-center pt-5">
-                  <button onClick={() => setSidebarOpen(false)}>
-                    <RxCross1 className="text-white text-2xl" />
-                  </button>
-                </div>
-              </TransitionChild>
-
-              <Sidebar />
-            </DialogPanel>
-          </div>
-        </Dialog>
-
-        {/* Desktop Sidebar */}
-        <div className="hidden xl:fixed xl:inset-y-0 xl:flex xl:w-72">
-          <Sidebar />
-        </div>
-
-        {/* Main Content */}
-        <div className="xl:pl-72">
-
-          {/* Top Bar (Mobile) */}
-          <div className="flex items-center p-4 xl:hidden">
-            <button onClick={() => setSidebarOpen(true)}>
-              <FaBars className="text-2xl text-gray-800" />
+    <div className="min-h-[calc(100vh-70px)] bg-slate-50 flex">
+      <Dialog open={sidebarOpen} onClose={() => setSidebarOpen(false)} className="relative z-50 lg:hidden">
+        <DialogBackdrop className="fixed inset-0 bg-slate-900/60" />
+        <div className="fixed inset-0 flex">
+          <DialogPanel className="relative flex w-64 flex-1 bg-[#0F2942]">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(false)}
+              className="absolute right-3 top-4 text-white p-1"
+            >
+              <RxCross1 className="text-xl" />
             </button>
-          </div>
-
-          {/* Content */}
-          <main>
-            <div className="p-4 sm:p-6 xl:p-8">
-              <Outlet />
-            </div>
-          </main>
-
+            <Sidebar onNavigate={() => setSidebarOpen(false)} />
+          </DialogPanel>
         </div>
+      </Dialog>
+
+      <aside className="hidden lg:block shrink-0">
+        <Sidebar />
+      </aside>
+
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-3 px-4 py-3 bg-white border-b border-slate-200 lg:hidden">
+          <button type="button" onClick={() => setSidebarOpen(true)} className="text-slate-700 p-1">
+            <FaBars className="text-xl" />
+          </button>
+          <span className="text-sm font-bold text-slate-800">Seller Portal</span>
+        </div>
+
+        <main className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+          <Outlet />
+        </main>
       </div>
+    </div>
   );
 };
 

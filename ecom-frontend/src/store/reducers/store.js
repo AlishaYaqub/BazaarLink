@@ -8,35 +8,48 @@ import { adminReducer } from "./adminReducer";
 import { orderReducer } from "./orderReducer";
 import { sellerReducer } from "./sellerReducer";
 
-const user = localStorage.getItem("auth")
-    ? JSON.parse(localStorage.getItem("auth"))
-    : null;
+const safeJsonParse = (key, fallback) => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+};
 
-const cartItems = localStorage.getItem("cartItems")
-    ? JSON.parse(localStorage.getItem("cartItems"))
-    : [];
-
-const selectUserCheckoutAddress = localStorage.getItem("CHECKOUT_ADDRESS")
-    ? JSON.parse(localStorage.getItem("CHECKOUT_ADDRESS"))
-    : [];
+const user = safeJsonParse("auth", null);
+const cartItems = safeJsonParse("cartItems", []);
+const selectedAddress = safeJsonParse("CHECKOUT_ADDRESS", null);
+const totalPrice = Array.isArray(cartItems)
+  ? cartItems.reduce((sum, item) => sum + Number(item?.specialPrice || 0) * Number(item?.quantity || 0), 0)
+  : 0;
 
 const initialState = {
-    auth: { user: user, selectedUserCheckoutAddress: selectUserCheckoutAddress, address: [] },
-    carts: { cart: cartItems },
+  auth: {
+    user,
+    selectedUserCheckoutAddress: selectedAddress,
+    address: [],
+    clientSecret: null,
+  },
+  carts: {
+    cart: Array.isArray(cartItems) ? cartItems : [],
+    totalPrice,
+    cartId: null,
+  },
 };
 
 export const store = configureStore({
-    reducer: {
-        products: productReducer,
-        errors: errorReducer,
-        carts: cartReducer,
-        auth: authReducer,
-        payment: paymentMethodReducer,
-        admin: adminReducer,
-        order: orderReducer,
-        seller: sellerReducer,
-    },
-    preloadedState: initialState,
+  reducer: {
+    products: productReducer,
+    errors: errorReducer,
+    carts: cartReducer,
+    auth: authReducer,
+    payment: paymentMethodReducer,
+    admin: adminReducer,
+    order: orderReducer,
+    seller: sellerReducer,
+  },
+  preloadedState: initialState,
 });
 
 export default store;

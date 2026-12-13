@@ -13,4 +13,7 @@ public class AnalyticsResponse {
     private String totalOrders;
     private String totalUsers;
     private String totalSellers;
+    private String pendingPayments;
+    private String completedOrders;
+    private String currency = "PKR";
 }

@@ -3,58 +3,70 @@ package com.ecommerce.project.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
-@Table(name = "addresses")
-@Data
+@Table(name = "addresses",
+        uniqueConstraints = {
+                @UniqueConstraint(columnNames = "public_id")
+        },
+        indexes = {
+                @Index(name = "idx_addresses_user", columnList = "user_id")
+        })
+@Getter
+@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Address {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long addressId;
 
-    @NotBlank
-    @Size(min = 5, message = "Street name must be atleast 5 characters")
-    private String street;
+    @Column(name = "public_id", nullable = false, unique = true, length = 32)
+    private String publicId;
 
     @NotBlank
-    @Size(min = 5, message = "Building name must be atleast 5 characters")
+    @Size(min = 2, max = 100, message = "Recipient name is required")
+    @Column(nullable = false)
+    private String recipientName;
+
+    @NotBlank
+    @Size(min = 7, max = 25, message = "Phone number is required")
+    @Column(nullable = false)
+    private String phone;
+
+    @NotBlank
+    @Size(min = 5, max = 200, message = "Street address must be at least 5 characters")
+    @Column(nullable = false)
+    private String street;
+
+    @Size(max = 120)
     private String buildingName;
 
     @NotBlank
-    @Size(min = 4, message = "City name must be atleast 4 characters")
+    @Size(min = 2, max = 80, message = "City name is required")
+    @Column(nullable = false)
     private String city;
 
     @NotBlank
-    @Size(min = 2, message = "State name must be atleast 2 characters")
+    @Size(min = 2, max = 80, message = "Province/State name is required")
+    @Column(nullable = false)
     private String state;
 
     @NotBlank
-    @Size(min = 2, message = "Country name must be atleast 2 characters")
-    private String country;
+    @Size(min = 2, max = 80, message = "Country name is required")
+    @Column(nullable = false)
+    private String country = "Pakistan";
 
     @NotBlank
-    @Size(min = 5, message = "Pincode must be atleast 5 characters")
-    private String pincode;
+    @Size(min = 4, max = 20, message = "Postal code is required")
+    @Column(name = "postal_code", nullable = false)
+    private String postalCode;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
+    @ToString.Exclude
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
-
-    public Address(String street, String buildingName, String city, String state, String country, String pincode) {
-        this.street = street;
-        this.buildingName = buildingName;
-        this.city = city;
-        this.state = state;
-        this.country = country;
-        this.pincode = pincode;
-    }
 }

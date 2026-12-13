@@ -10,4 +10,5 @@ import lombok.NoArgsConstructor;
 public class CartItemDTO {
     private Long productId;
     private Integer quantity;
+    private Long acceptedOfferId;
 }

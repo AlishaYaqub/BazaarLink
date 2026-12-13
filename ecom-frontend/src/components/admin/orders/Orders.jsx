@@ -1,30 +1,98 @@
-import React from 'react'
-import { FaShoppingCart } from 'react-icons/fa';
-import OrderTable from './OrderTable';
-import { useSelector } from 'react-redux';
-import useOrderFilter from '../../../hooks/useOrderFilter';
+import React from "react";
+import { FaShoppingCart } from "react-icons/fa";
+import { useSelector } from "react-redux";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import OrderTable from "./OrderTable";
+import useOrderFilter from "../../../hooks/useOrderFilter";
+import { getEffectiveRole } from "../../../utils/role";
+import Loader from "../../shared/Loader";
+import ErrorPage from "../../shared/ErrorPage";
 
 const Orders = () => {
-  // const adminOrder = [ { "orderId": 17, "email": "user1@example.com", "orderItems": [ { "orderItemId": 7, "product": { "productId": 153, "productName": "Running Shoes", "image": "0abca637-0c4e-4054-ae03-bdfc51cb3396.png", "description": "Comfortable and lightweight running shoes for daily fitness", "quantity": 49, "price": 80, "discount": 10, "specialPrice": 72 }, "quantity": 1, "discount": 10, "orderedProductPrice": 72 } ], "orderDate": "2025-02-15", "payment": { "paymentId": 17, "paymentMethod": "online", "pgPaymentId": "pi_3QsfCYLK9jOar8Y81NsK7PXG", "pgStatus": "succeeded", "pgResponseMessage": "Payment successful", "pgName": "Stripe" }, "totalAmount": 72, "orderStatus": "Order Accepted !", "addressId": 1 }, { "orderId": 18, "email": "user1@example.com", "orderItems": [ { "orderItemId": 8, "product": { "productId": 102, "productName": "Blender", "image": "39356dd0-6682-4821-adc8-b198ee85b358.png", "description": "High-performance Blender having powerful features for modern family", "quantity": 28, "price": 500, "discount": 19, "specialPrice": 405 }, "quantity": 1, "discount": 19, "orderedProductPrice": 405 } ], "orderDate": "2025-07-18", "payment": { "paymentId": 18, "paymentMethod": "online", "pgPaymentId": "pi_3Rm6zYLK9jOar8Y81iyMdnMg", "pgStatus": "succeeded", "pgResponseMessage": "Payment successful", "pgName": "Stripe" }, "totalAmount": 405, "orderStatus": "Order Accepted !", "addressId": 5 } ];
-  // const pagination = { pageNumber: 0, pageSize: 50, totalElements: 11, totalPages: 1, lastPage: true };
-  
-  const {adminOrder, pagination} = useSelector((state) => state.order);
+  const { adminOrder, pagination } = useSelector((state) => state.order);
+  const { user } = useSelector((state) => state.auth);
+  const { isLoading, errorMessage } = useSelector((state) => state.errors);
+  const isAdmin = getEffectiveRole(user) === "ADMIN";
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   useOrderFilter();
 
-  const emptyOrder = !adminOrder || adminOrder?.length ===0;
-  return (
-    <div className='pb-6 pt-20'>
-        {emptyOrder ? (
-            <div className='flex flex-col items-center justify-center text-gray-600 py-10'>
-                <FaShoppingCart size={50} className='mb-3'/>
-                <h2 className='text-2xl font-semibold'>No Orders Placed Yet</h2>
-            </div>
-        ) : (
-           <OrderTable adminOrder={adminOrder} pagination={pagination}/>
-        )}
-    </div>
-  )
-}
+  const currentStatus = searchParams.get("status") || "ALL";
+  const currentSort = searchParams.get("sortOrder") || "desc";
 
-export default Orders
+  const updateFilter = (key, value) => {
+    const next = new URLSearchParams(searchParams);
+    next.set("page", "1");
+    if (!value || value === "ALL") {
+      next.delete(key);
+    } else {
+      next.set(key, value);
+    }
+    navigate(`?${next.toString()}`);
+  };
+
+  if (errorMessage) {
+    return <ErrorPage message={errorMessage} />;
+  }
+
+  const emptyOrder = !adminOrder || adminOrder.length === 0;
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">
+            {isAdmin ? "Platform Orders" : "Own-Store Orders"}
+          </h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            {isAdmin
+              ? "All marketplace orders across Pakistani C2C seller stores"
+              : `Isolated to ${user?.storeName || "your store"} — buyer email, payment secrets, and other stores' items are hidden`}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={currentStatus}
+            onChange={(e) => updateFilter("status", e.target.value)}
+            className="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white"
+          >
+            <option value="ALL">All Statuses</option>
+            <option value="PENDING_PAYMENT">Pending Payment</option>
+            <option value="PLACED">Placed</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+
+          <select
+            value={currentSort}
+            onChange={(e) => updateFilter("sortOrder", e.target.value)}
+            className="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white"
+          >
+            <option value="desc">Newest First</option>
+            <option value="asc">Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      {isLoading ? (
+        <Loader />
+      ) : emptyOrder ? (
+        <div className="bg-white border border-slate-200 rounded-xl flex flex-col items-center justify-center text-slate-600 py-14">
+          <FaShoppingCart size={44} className="mb-3 text-slate-400" />
+          <h2 className="text-xl font-semibold text-slate-800">No Orders Matching Filter</h2>
+          <p className="text-sm text-slate-500 mt-1">
+            {currentStatus !== "ALL"
+              ? "Try switching the status filter back to All Statuses."
+              : "Orders containing your store listings will appear here."}
+          </p>
+        </div>
+      ) : (
+        <OrderTable adminOrder={adminOrder} pagination={pagination} isAdmin={isAdmin} />
+      )}
+    </div>
+  );
+};
+
+export default Orders;

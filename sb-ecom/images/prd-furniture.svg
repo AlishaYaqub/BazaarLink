@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient></defs>
+  <rect width="480" height="340" fill="url(#bg)"/>
+  <rect x="18" y="18" width="444" height="304" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="18" y="18" width="444" height="42" rx="16" fill="#451A03"/>
+  <rect x="18" y="42" width="444" height="18" fill="#451A03"/>
+  <text x="36" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">BAZAARLINK PAKISTAN - HOME & OFFICE</text>
+  <rect x="145" y="130" width="190" height="18" rx="4" fill="#92400E"/><rect x="160" y="148" width="16" height="95" fill="#78350F"/><rect x="304" y="148" width="16" height="95" fill="#78350F"/><rect x="255" y="148" width="48" height="55" fill="#B45309" opacity="0.75"/>
+  <text x="240" y="295" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Sheesham Furniture</text>
+</svg>

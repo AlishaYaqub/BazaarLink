@@ -29,16 +29,26 @@ const AddSellerForm = ({ setOpen }) => {
   };
 
   return (
-    <div className="py-5 relative h-full ">
-      <form className="space-y-4 " onSubmit={handleSubmit(addSellerHandler)}>
-        <div className="flex  flex-col gap-4 w-full">
+    <div className="py-5">
+      <form className="space-y-4" onSubmit={handleSubmit(addSellerHandler)}>
+        <div className="grid sm:grid-cols-2 gap-4">
           <InputField
-            label="UserName"
+            label="Full Name"
+            required
+            id="fullName"
+            type="text"
+            message="*Full name is required"
+            placeholder="e.g. Tariq Mahmood"
+            register={register}
+            errors={errors}
+          />
+          <InputField
+            label="Username"
             required
             id="username"
             type="text"
-            message="*UserName is required"
-            placeholder="Enter your username"
+            message="*Username is required"
+            placeholder="e.g. lahore_crafts"
             register={register}
             errors={errors}
           />
@@ -48,7 +58,44 @@ const AddSellerForm = ({ setOpen }) => {
             id="email"
             type="email"
             message="*Email is required"
-            placeholder="Enter your email"
+            placeholder="store@bazaarlink.pk"
+            register={register}
+            errors={errors}
+          />
+          <InputField
+            label="Pakistani Phone"
+            id="phone"
+            type="text"
+            message=""
+            placeholder="+92-300-1234567"
+            register={register}
+            errors={errors}
+          />
+          <InputField
+            label="Store Name"
+            required
+            id="storeName"
+            type="text"
+            message="*Store name is required"
+            placeholder="e.g. Multan Heritage Crafts"
+            register={register}
+            errors={errors}
+          />
+          <InputField
+            label="City"
+            id="city"
+            type="text"
+            message=""
+            placeholder="Lahore / Karachi / Islamabad"
+            register={register}
+            errors={errors}
+          />
+          <InputField
+            label="Province"
+            id="province"
+            type="text"
+            message=""
+            placeholder="Punjab / Sindh / KPK"
             register={register}
             errors={errors}
           />
@@ -56,34 +103,35 @@ const AddSellerForm = ({ setOpen }) => {
             label="Password"
             required
             id="password"
+            min={6}
             type="password"
             message="*Password is required"
-            placeholder="Enter your password"
+            placeholder="Minimum 6 characters"
             register={register}
             errors={errors}
           />
         </div>
 
-        <div className="flex  w-full justify-between items-center absolute bottom-14">
+        <div className="flex w-full justify-between items-center pt-4 border-t border-slate-200">
           <button
             disabled={loader}
             onClick={() => setOpen(false)}
             type="button"
-            className={`border border-blue-500 rounded-[5px] font-metropolis  text-textColor py-[10px] px-4 text-sm font-medium`}
+            className="border border-slate-300 rounded-md text-slate-700 py-2 px-4 text-sm font-medium cursor-pointer"
           >
             Cancel
           </button>
           <button
             disabled={loader}
             type="submit"
-            className={`font-metropolis rounded-[5px]  bg-custom-blue hover:bg-blue-800 text-white  py-[10px] px-4 text-sm font-medium`}
+            className="rounded-md bg-[#0F2942] hover:bg-slate-800 text-white py-2 px-5 text-sm font-semibold cursor-pointer disabled:opacity-60"
           >
             {loader ? (
               <div className="flex gap-2 items-center">
-                <Spinners /> Loading..
+                <Spinners /> Creating...
               </div>
             ) : (
-              "Add New Seller"
+              "Create Seller & Store"
             )}
           </button>
         </div>

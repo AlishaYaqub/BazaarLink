@@ -1,30 +1,29 @@
 import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { getOrdersForDashboard } from "../store/actions";
 
 const useOrderFilter = () => {
-    const [searchParams] = useSearchParams();
-    const dispatch = useDispatch();
+  const [searchParams] = useSearchParams();
+  const dispatch = useDispatch();
 
-    const { user } = useSelector((state) => state.auth);
-    const isAdmin = user && user?.roles?.includes("ROLE_ADMIN");
+  useEffect(() => {
+    const params = new URLSearchParams();
+    const currentPage = searchParams.get("page") ? Number(searchParams.get("page")) : 1;
+    const status = searchParams.get("status");
+    const sortBy = searchParams.get("sortBy") || "createdAt";
+    const sortOrder = searchParams.get("sortOrder") || "desc";
 
-    useEffect(() => {
-        const params = new URLSearchParams();
+    params.set("page", String(Math.max(1, currentPage)));
+    params.set("pageSize", "20");
+    params.set("sortBy", sortBy);
+    params.set("sortOrder", sortOrder);
+    if (status && status !== "ALL") {
+      params.set("status", status);
+    }
 
-        const currentPage = searchParams.get("page")
-            ? Number(searchParams.get("page"))
-            : 1;
-
-        params.set("pageNumber", currentPage - 1);
-
-        const queryString = params.toString();
-        console.log("QUERY STRING", queryString);
-        
-        dispatch(getOrdersForDashboard(queryString, isAdmin));
-
-    }, [dispatch, searchParams]);
+    dispatch(getOrdersForDashboard(params.toString()));
+  }, [dispatch, searchParams]);
 };
 
 export default useOrderFilter;

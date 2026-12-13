@@ -8,4 +8,3 @@ export function getEffectiveRole(user) {
 export function isRole(user, role) {
   return getEffectiveRole(user) === role;
 }
-

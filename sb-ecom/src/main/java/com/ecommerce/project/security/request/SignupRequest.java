@@ -1,32 +1,42 @@
 package com.ecommerce.project.security.request;
 
-import java.util.Set;
-
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
+
+import java.util.Set;
 
 @Data
 public class SignupRequest {
     @NotBlank
-    @Size(min = 3, max = 20)
+    @Size(min = 3, max = 30)
     private String username;
 
     @NotBlank
-    @Size(max = 50)
+    @Size(max = 80)
     @Email
     private String email;
+
+    @Size(max = 100)
+    private String fullName;
+
+    @Size(max = 25)
+    private String phone;
 
     private Set<String> role;
 
     @NotBlank
-    @Size(min = 6, max = 40)
+    @Size(min = 6, max = 60)
     private String password;
 
-    public Set<String> getRole() {
-        return this.role;
-    }
+    // Optional store fields when registering as a seller
+    @Size(max = 100)
+    private String storeName;
 
-    public void setRole(Set<String> role) {
-        this.role = role;
-    }
+    @Size(max = 80)
+    private String city;
+
+    @Size(max = 80)
+    private String province;
 }

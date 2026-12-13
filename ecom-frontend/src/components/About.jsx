@@ -1,80 +1,78 @@
-import ProductCard from "./shared/ProductCard";
-
-const products = [
-    {
-        image: "https://embarkx.com/sample/placeholder.png",
-        productName: "iPhone 13 Pro Max",
-        description:
-          "The iPhone 13 Pro Max offers exceptional performance with its A15 Bionic chip, stunning Super Retina XDR display, and advanced camera features for breathtaking photos.",
-        specialPrice: 720,
-        price: 780,
-      },
-      {
-        image: "https://embarkx.com/sample/placeholder.png",
-        productName: "Samsung Galaxy S21",
-        description:
-          "Experience the brilliance of the Samsung Galaxy S21 with its vibrant AMOLED display, powerful camera, and sleek design that fits perfectly in your hand.",
-        specialPrice: 699,
-        price: 799,
-      },
-      {
-        image: "https://embarkx.com/sample/placeholder.png",
-        productName: "Google Pixel 6",
-        description:
-          "The Google Pixel 6 boasts cutting-edge AI features, exceptional photo quality, and a stunning display, making it a perfect choice for Android enthusiasts.",
-        price: 599,
-        specialPrice: 400,
-      }
-];
+import React from "react";
+import { FaHandshake, FaLock, FaMoneyBillWave, FaStore } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const About = () => {
-    return (
-        <div className="max-w-7xl mx-auto px-4 py-8">
-            <h1 className="text-slate-800 text-4xl font-bold text-center mb-12">
-                About Us
-            </h1>
-           <div className="flex flex-col lg:flex-row justify-between items-center mb-12">
-                <div className="w-full md:w-1/2 text-center md:text-left">
-                    <p className="text-lg mb-4">
-                        Welcome to our e-commerce store! We are dedicated to providing the
-                        best products and services to our customers. Our mission is to offer
-                        a seamless shopping experience while ensuring the highest quality of
-                        our offerings.
-                    </p>
-                </div>
-
-                <div className="w-full md:w-1/2 mb-6 md:mb-0">
-                    <img
-                        src="https://embarkx.com/sample/placeholder.png"
-                        alt="About Us"
-                        className="w-full h-auto rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105"></img>
-                </div>
-           </div>
-
-
-           <div className="py-7 space-y-8">
-            <h1 className="text-slate-800 text-4xl font-bold text-center">
-                Our Products
-            </h1>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-               {products.map((product, index) => (
-                <ProductCard 
-                    key={index}
-                    image={product.image}
-                    productName={product.productName}
-                    description={product.description}
-                    specialPrice={product.specialPrice}
-                    price={product.price}
-                    about
-                />
-               ))
-               }
-                
-
-            </div>
-           </div>
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-xs">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+          About BazaarLink
+        </span>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+          Pakistan's Customer-to-Customer (C2C) Marketplace
+        </h1>
+        <p className="text-slate-600 mt-4 leading-relaxed">
+          BazaarLink connects individual sellers across Pakistan directly with buyers in a single
+          multi-tenant marketplace. Every seller manages their own store inventory, prices in PKR,
+          and item fulfilment steps independently, while buyers enjoy transparent pricing, optional
+          C2C offer negotiation, Cash on Delivery, and sandbox-verified card payments.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/products"
+            className="bg-[#0F766E] hover:bg-[#0D9488] text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition"
+          >
+            Explore Listings
+          </Link>
+          <Link
+            to="/register"
+            className="border border-slate-300 text-slate-800 hover:bg-slate-100 font-semibold px-5 py-2.5 rounded-lg text-sm transition"
+          >
+            Create Buyer or Seller Account
+          </Link>
         </div>
-    );
-}
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-6">
+        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+          <FaStore className="text-2xl text-[#0F766E] mb-3" />
+          <h2 className="text-lg font-bold text-slate-900">Strict Multi-Tenant Store Isolation</h2>
+          <p className="text-sm text-slate-600 mt-2">
+            Sellers only view and fulfil their own store items. Customer emails, payment records,
+            and competing stores' items are never exposed to other sellers.
+          </p>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+          <FaHandshake className="text-2xl text-[#0F766E] mb-3" />
+          <h2 className="text-lg font-bold text-slate-900">Direct C2C Offer & Acceptance</h2>
+          <p className="text-sm text-slate-600 mt-2">
+            Buyers can submit price offers on listings, sellers can accept or counter, and accepted
+            offers flow cleanly into checkout at the agreed PKR price.
+          </p>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+          <FaMoneyBillWave className="text-2xl text-[#0F766E] mb-3" />
+          <h2 className="text-lg font-bold text-slate-900">Pakistani PKR & COD Support</h2>
+          <p className="text-sm text-slate-600 mt-2">
+            All amounts are calculated server-side in PKR with two-decimal precision. Cash on
+            Delivery works independently, alongside a clearly labelled Sandbox Card Gateway.
+          </p>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+          <FaLock className="text-2xl text-[#0F766E] mb-3" />
+          <h2 className="text-lg font-bold text-slate-900">Atomic Stock & Idempotent Orders</h2>
+          <p className="text-sm text-slate-600 mt-2">
+            Inventory is reserved atomically at checkout with Idempotency-Key protection so retries
+            never create duplicate orders and cancellations automatically restore stock.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default About;

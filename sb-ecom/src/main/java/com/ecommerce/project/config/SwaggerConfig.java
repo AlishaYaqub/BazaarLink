@@ -1,7 +1,6 @@
 package com.ecommerce.project.config;
 
 import io.swagger.v3.oas.models.Components;
-import io.swagger.v3.oas.models.ExternalDocumentation;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
@@ -22,24 +21,22 @@ public class SwaggerConfig {
                 .bearerFormat("JWT")
                 .description("JWT Bearer Token");
 
-        SecurityRequirement bearerRequirement = new SecurityRequirement()
-                .addList("Bearer Authentication");
+        SecurityScheme gatewaySigScheme = new SecurityScheme()
+                .type(SecurityScheme.Type.APIKEY)
+                .in(SecurityScheme.In.HEADER)
+                .name("X-Gateway-Signature")
+                .description("HMAC-SHA256 gateway callback signature");
 
         return new OpenAPI()
                 .info(new Info()
-                        .title("Spring Boot eCommerce API")
-                        .version("1.0")
-                        .description("This is a Spring Boot Project for eCommerce")
-                        .license(new License().name("Our License Link").url("http://embarkx.com"))
-                        .contact(new Contact()
-                                .name("Faisal Memon")
-                                .email("faisal@embarkx.com")
-                                .url("https://github.com/EmbarkxOfficial")))
-                .externalDocs(new ExternalDocumentation()
-                        .description("Project Documentation")
-                        .url("http://embarkx.com"))
+                        .title("BazaarLink C2C Marketplace & Order/Payment API")
+                        .version("1.0.0")
+                        .description("Pakistani C2C Marketplace API implementing Order and Payment Management (E-01 to E-08), Offer/Acceptance negotiation, and multi-tenant isolation.")
+                        .license(new License().name("MIT License"))
+                        .contact(new Contact().name("BazaarLink Team - UET Taxila")))
                 .components(new Components()
-                        .addSecuritySchemes("Bearer Authentication", bearerScheme))
-                .addSecurityItem(bearerRequirement);
+                        .addSecuritySchemes("bearerAuth", bearerScheme)
+                        .addSecuritySchemes("gatewaySignature", gatewaySigScheme))
+                .addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
     }
 }

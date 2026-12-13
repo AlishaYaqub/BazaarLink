@@ -1,78 +1,52 @@
 import React from "react";
-import { FaGithub, FaLinkedin, FaHeart, FaBook } from "react-icons/fa";
-import { useLocation, Link } from "react-router-dom";
+import { FaShieldAlt, FaStore } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
-  const { pathname } = useLocation();
-
-  // ✅ ONLY homepage
-  const showFooter = pathname === "/";
-
-  if (!showFooter) return null;
-
   return (
-      <footer className="mt-16 bg-gradient-to-r from-black via-gray-900 to-black text-white border-t border-gray-800">
-
-        <div className="lg:px-14 sm:px-8 px-4 py-10 flex flex-col sm:flex-row gap-6 sm:items-center sm:justify-between">
-
-          {/* Left Section */}
-          <div>
-            <div className="text-lg font-semibold tracking-wide">
-              Developed by{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
-              Vivek Gupta
-            </span>
-            </div>
-            <div className="text-sm text-gray-400 mt-1">
-              Building modern & scalable web experiences 🚀
-            </div>
+    <footer className="mt-16 bg-[#0F2942] text-slate-200 border-t border-slate-800">
+      <div className="max-w-7xl mx-auto lg:px-8 sm:px-6 px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <div className="flex items-center gap-2 text-lg font-bold text-white">
+            <FaStore className="text-teal-400" />
+            <span>BazaarLink</span>
           </div>
-
-          {/* Right Section */}
-          <div className="flex items-center gap-4 flex-wrap">
-
-            {/* LinkedIn */}
-            <a
-                href="https://www.linkedin.com/in/vivek-gupta-0bb0992b7/"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-gray-700 hover:bg-[#0A66C2] hover:text-white transition duration-300 hover:scale-105"
-            >
-              <FaLinkedin />
-              <span className="text-sm">LinkedIn</span>
-            </a>
-
-            {/* GitHub */}
-            <a
-                href="https://github.com/v1vekgupta"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-gray-700 hover:bg-white hover:text-black transition duration-300 hover:scale-105"
-            >
-              <FaGithub />
-              <span className="text-sm">GitHub</span>
-            </a>
-
-            {/* ✅ Documentation Button */}
-            <a
-                href="https://github.com/v1vekgupta"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-gray-700 hover:bg-white hover:text-black transition duration-300 hover:scale-105"
-            >
-              <FaGithub />
-              <span className="text-sm">Docs</span>
-            </a>
-
-          </div>
+          <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+            Pakistan's Customer-to-Customer (C2C) marketplace connecting individual buyers
+            and local sellers with PKR pricing, Cash on Delivery, and sandbox card payments.
+          </p>
         </div>
 
-        {/* Bottom */}
-        <div className="text-center text-xs text-gray-500 pb-4 flex items-center justify-center gap-1">
-          Made with <FaHeart className="text-red-500" /> by Vivek Gupta © {new Date().getFullYear()}
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-3">
+            Marketplace
+          </h3>
+          <ul className="space-y-2 text-sm text-slate-300">
+            <li><Link to="/products" className="hover:text-teal-300 transition">Browse Products</Link></li>
+            <li><Link to="/register" className="hover:text-teal-300 transition">Open a Seller Store</Link></li>
+            <li><Link to="/about" className="hover:text-teal-300 transition">About BazaarLink</Link></li>
+            <li><Link to="/contact" className="hover:text-teal-300 transition">Contact Support</Link></li>
+          </ul>
         </div>
 
-      </footer>
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-3">
+            Trust & Payments
+          </h3>
+          <div className="flex items-start gap-2.5 text-sm text-slate-300">
+            <FaShieldAlt className="text-teal-400 mt-1 shrink-0" />
+            <p className="leading-relaxed">
+              Multi-tenant store isolation, server-verified PKR totals, atomic stock reservation,
+              and Cash on Delivery (COD) plus clearly labelled Sandbox Card Testing.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-slate-800 py-4 text-center text-xs text-slate-400">
+        BazaarLink C2C Platform · UET Taxila Software Engineering Project · Currency: PKR
+      </div>
+    </footer>
   );
 };
 
